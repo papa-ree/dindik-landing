@@ -749,6 +749,38 @@
                     }
                 ],
                 
+                eventsData: [
+                    { id: 1, date: '2025-09-01', title: 'New Academic Year Opening Ceremony', description: 'Official ceremony for the 2025/2026 academic year across all schools in Ponorogo' },
+                    { id: 2, date: '2025-09-15', title: 'Digital Literacy Workshop for Elementary Teachers', description: 'Two-day intensive training on integrating technology in classroom instruction' },
+                    { id: 3, date: '2025-10-02', title: 'Batik Day Celebration in Schools', description: 'Cultural education program highlighting Ponorogo\'s traditional batik heritage' },
+                    { id: 4, date: '2025-10-20', title: 'Regional Education Conference', description: 'Annual gathering of education stakeholders to discuss innovation and best practices' }
+                ],
+                
+                programsData: [
+                    { id: 1, title: 'Smart School Program', description: 'Transforming schools with modern infrastructure, digital tools, and innovative learning environments.', image: 'https://images.unsplash.com/photo-1759922378123-a1f4f1e39bae?w=800' },
+                    { id: 2, title: 'Digital Learning Transformation', description: 'Comprehensive initiative to integrate technology across all levels of education in Ponorogo.', image: 'https://images.pexels.com/photos/31940733/pexels-photo-31940733.jpeg?w=800' },
+                    { id: 3, title: 'Child-Friendly Schools', description: 'Creating safe, inclusive, and supportive learning environments for every student.', image: 'https://images.pexels.com/photos/5849168/pexels-photo-5849168.jpeg?w=800' },
+                    { id: 4, title: 'Scholarship for Excellence', description: 'Financial support program for outstanding students to pursue higher education and achieve their dreams.', image: 'https://images.unsplash.com/photo-1742549586702-c23994895082?w=800' }
+                ],
+                
+                testimonialsData: [
+                    { id: 1, name: 'Ibu Sri Wahyuni', role: 'Elementary School Teacher', school: 'SD Negeri 1 Ponorogo', message: 'The digital training programs have transformed how I teach. My students are more engaged and learning outcomes have improved significantly.', avatar: 'https://i.pravatar.cc/150?img=1' },
+                    { id: 2, name: 'Ahmad Fauzi', role: 'High School Student', school: 'SMA Negeri 1 Ponorogo', message: 'Thanks to the scholarship program, I can now pursue my dream of becoming an engineer. The support from the Education Department has been life-changing.', avatar: 'https://i.pravatar.cc/150?img=12' },
+                    { id: 3, name: 'Bapak Hendra Wijaya', role: 'School Principal', school: 'SMP Negeri 2 Ponorogo', message: 'The Smart School initiative has modernized our facilities and teaching methods. Our school is now equipped for 21st-century education.', avatar: 'https://i.pravatar.cc/150?img=33' }
+                ],
+                
+                schoolTypes: ['All', 'Elementary', 'Junior High', 'High School'],
+                selectedSchoolType: 'All',
+                selectedSchool: null,
+                
+                schoolsData: [
+                    { id: 1, name: 'SD Negeri 1 Ponorogo', type: 'Elementary', status: 'Public', principal: 'Ibu Suryani' },
+                    { id: 2, name: 'SMP Negeri 1 Ponorogo', type: 'Junior High', status: 'Public', principal: 'Bapak Supriyanto' },
+                    { id: 3, name: 'SMA Negeri 1 Ponorogo', type: 'High School', status: 'Public', principal: 'Dr. Bambang Susilo' },
+                    { id: 4, name: 'SD Muhammadiyah Ponorogo', type: 'Elementary', status: 'Private', principal: 'Ibu Nurhasanah' },
+                    { id: 5, name: 'SMP Al-Azhar Ponorogo', type: 'Junior High', status: 'Private', principal: 'Ustadz Muhammad Ali' }
+                ],
+                
                 get filteredApplications() {
                     return this.applications.filter(app => {
                         const matchesSearch = app.name.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
