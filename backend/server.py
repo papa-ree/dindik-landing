@@ -32,6 +32,11 @@ templates = Jinja2Templates(directory=ROOT_DIR / "templates")
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Serve HTML landing page at root
+@app.get("/", response_class=HTMLResponse)
+async def serve_landing_page(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
 
 # Define Models
 class StatusCheck(BaseModel):
