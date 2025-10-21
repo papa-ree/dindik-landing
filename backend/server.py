@@ -1,4 +1,7 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -21,6 +24,10 @@ db = client[os.environ['DB_NAME']]
 
 # Create the main app without a prefix
 app = FastAPI()
+
+# Setup static files and templates
+app.mount("/static", StaticFiles(directory=ROOT_DIR / "static"), name="static")
+templates = Jinja2Templates(directory=ROOT_DIR / "templates")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
