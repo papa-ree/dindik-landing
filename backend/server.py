@@ -49,7 +49,7 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-# Add your routes to the router instead of directly to app
+# Add your API routes to the router
 @api_router.get("/")
 async def root():
     return {"message": "Hello World"}
