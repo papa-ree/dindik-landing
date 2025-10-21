@@ -1,12 +1,22 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useEffect, useState } from 'react';
+import './App.css';
+import { Header } from './components/Header';
+import { Hero } from './components/Hero';
+import { ApplicationPortal } from './components/ApplicationPortal';
+import { NewsSection } from './components/NewsSection';
+import { EventsSection } from './components/EventsSection';
+import { ProgramsSection } from './components/ProgramsSection';
+import { AboutSection } from './components/AboutSection';
+import { SchoolMap } from './components/SchoolMap';
+import { Footer } from './components/Footer';
+import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
+function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
   const helloWorldApi = async () => {
     try {
       const response = await axios.get(`${API}/`);
@@ -21,32 +31,20 @@ const Home = () => {
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className={darkMode ? 'dark' : ''}>
+      <div className="min-h-screen bg-white dark:bg-[#0E141B] transition-colors duration-300">
+        <Header />
+        <main className="pt-20">
+          <Hero />
+          <ApplicationPortal />
+          <NewsSection />
+          <EventsSection />
+          <ProgramsSection />
+          <AboutSection />
+          <SchoolMap />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }
