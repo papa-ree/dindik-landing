@@ -790,6 +790,12 @@
                     });
                 },
                 
+                get filteredSchools() {
+                    return this.schoolsData.filter(school => {
+                        return this.selectedSchoolType === 'All' || school.type === this.selectedSchoolType;
+                    });
+                },
+                
                 scrollTo(id) {
                     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
                 },
