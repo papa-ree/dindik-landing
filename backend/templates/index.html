@@ -308,17 +308,388 @@
             </div>
         </section>
 
-        <div id="events"></div>
-        <div id="programs"></div>
-        <div id="about"></div>
-        <div id="school-map"></div>
+        <!-- Events Section -->
+        <section id="events" class="py-20 bg-neutral">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-4">
+                        Events & Announcements
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Important dates and upcoming educational activities
+                    </p>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <template x-for="(event, index) in eventsData" :key="event.id">
+                        <div class="bg-white rounded-lg p-6 border border-gray-200 hover:border-primary hover:shadow-lg transition-all duration-300 group" :data-aos="'fade-up'" :data-aos-delay="index * 100">
+                            <div class="flex gap-6">
+                                <div class="flex-shrink-0">
+                                    <div class="w-20 h-20 bg-primary text-white rounded-lg flex flex-col items-center justify-center group-hover:bg-secondary group-hover:text-primary transition-all duration-300">
+                                        <span class="text-2xl font-bold" x-text="new Date(event.date).getDate()"></span>
+                                        <span class="text-xs uppercase font-semibold" x-text="new Date(event.date).toLocaleDateString('id-ID', { month: 'short' })"></span>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors duration-300" x-text="event.title"></h3>
+                                    <p class="text-gray-600 mb-3" x-text="event.description"></p>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                        <span x-text="formatDate(event.date)"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="text-center mt-10" data-aos="fade-up">
+                    <button class="text-primary font-semibold hover:text-secondary transition-colors duration-300 inline-flex items-center gap-2 text-lg">
+                        View Academic Calendar
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-4">
+                        Featured Programs
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Innovative initiatives driving educational excellence in Ponorogo
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <template x-for="(program, index) in programsData" :key="program.id">
+                        <div class="bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-primary hover:shadow-xl transition-all duration-300 cursor-pointer group" :data-aos="'fade-up'" :data-aos-delay="index * 100">
+                            <div class="relative overflow-hidden h-64">
+                                <img
+                                    :src="program.image"
+                                    :alt="program.title"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                />
+                                <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
+                                
+                                <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                    <h3 class="text-2xl font-bold mb-2" x-text="program.title"></h3>
+                                    <p class="text-white/90 text-sm leading-relaxed" x-text="program.description"></p>
+                                    <div class="mt-4 inline-flex items-center text-secondary font-semibold group-hover:gap-2 transition-all duration-300">
+                                        Learn more
+                                        <svg class="ml-1 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Statistics Section -->
+        <section id="about" class="py-20 bg-neutral">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Leadership -->
+                <div class="max-w-5xl mx-auto mb-20">
+                    <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-4">
+                            About & Leadership
+                        </h2>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-8 md:p-12 border border-gray-200 shadow-lg" data-aos="fade-up">
+                        <div class="flex flex-col md:flex-row gap-8 items-center">
+                            <div class="flex-shrink-0">
+                                <img
+                                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400"
+                                    alt="Dr. Suhartono, M.Pd."
+                                    class="w-48 h-48 rounded-lg object-cover shadow-md"
+                                />
+                            </div>
+                            <div class="flex-1 text-center md:text-left">
+                                <h3 class="text-2xl font-bold text-primary mb-2">
+                                    Dr. Suhartono, M.Pd.
+                                </h3>
+                                <p class="text-secondary font-semibold mb-4">
+                                    Head of Education Department
+                                </p>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Welcome to the official portal of Ponorogo Education Department. We are committed to providing quality education that nurtures both intellect and character, preparing our students for the challenges of tomorrow while honoring our cultural heritage.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="max-w-6xl mx-auto mb-20">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-lg p-8 text-center border border-gray-200 hover:shadow-lg transition-all duration-300" data-aos="fade-up">
+                            <div class="text-4xl md:text-5xl font-bold text-primary mb-2">560</div>
+                            <div class="text-gray-600 font-medium">Schools</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-8 text-center border border-gray-200 hover:shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                            <div class="text-4xl md:text-5xl font-bold text-primary mb-2">12,000</div>
+                            <div class="text-gray-600 font-medium">Teachers</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-8 text-center border border-gray-200 hover:shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                            <div class="text-4xl md:text-5xl font-bold text-primary mb-2">80,000</div>
+                            <div class="text-gray-600 font-medium">Students</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-8 text-center border border-gray-200 hover:shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                            <div class="text-4xl md:text-5xl font-bold text-primary mb-2">25</div>
+                            <div class="text-gray-600 font-medium">Programs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-12" data-aos="fade-up">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-4">
+                            Achievements & Testimonials
+                        </h2>
+                        <p class="text-lg text-gray-600">
+                            Voices from our education community
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <template x-for="(testimonial, index) in testimonialsData" :key="testimonial.id">
+                            <div class="bg-white rounded-lg p-6 border border-gray-200 hover:shadow-xl transition-all duration-300" :data-aos="'fade-up'" :data-aos-delay="index * 100">
+                                <svg class="w-10 h-10 text-secondary mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                                </svg>
+                                <p class="text-gray-600 mb-6 leading-relaxed" x-text="testimonial.message"></p>
+                                <div class="flex items-center gap-4">
+                                    <img
+                                        :src="testimonial.avatar"
+                                        :alt="testimonial.name"
+                                        class="w-12 h-12 rounded-full object-cover"
+                                    />
+                                    <div>
+                                        <div class="font-semibold text-primary" x-text="testimonial.name"></div>
+                                        <div class="text-sm text-gray-500" x-text="testimonial.role"></div>
+                                        <div class="text-xs text-gray-400" x-text="testimonial.school"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- School Map Section -->
+        <section id="school-map" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-4">
+                        Interactive School Map
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Explore schools across Ponorogo Regency
+                    </p>
+                </div>
+
+                <div class="max-w-6xl mx-auto">
+                    <!-- Filters -->
+                    <div class="mb-8 flex flex-col sm:flex-row gap-4 items-center justify-center" data-aos="fade-up">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                            </svg>
+                            <span class="font-semibold text-gray-700">Filter by:</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <template x-for="type in schoolTypes" :key="type">
+                                <button
+                                    @click="selectedSchoolType = type"
+                                    :class="selectedSchoolType === type ? 'bg-primary text-white' : 'bg-white text-gray-700 border border-gray-300 hover:border-primary'"
+                                    class="px-4 py-2 rounded-lg transition-all duration-300 text-sm font-medium"
+                                    x-text="type"
+                                ></button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Map Illustration -->
+                    <div class="bg-neutral rounded-2xl p-8 mb-8 border-2 border-gray-200" data-aos="fade-up">
+                        <div class="aspect-video bg-white rounded-lg relative overflow-hidden shadow-inner">
+                            <svg class="w-full h-full" viewBox="0 0 800 450">
+                                <rect width="800" height="450" fill="#e0f2fe" />
+                                <path d="M 50 50 Q 150 30 250 60 T 450 80 T 650 100 T 750 120 L 750 400 Q 650 420 550 390 T 350 380 T 150 400 L 50 380 Z" fill="#d1fae5" stroke="#10b981" stroke-width="2" />
+                                <line x1="100" y1="150" x2="700" y2="150" stroke="#94a3b8" stroke-width="3" />
+                                <line x1="400" y1="50" x2="400" y2="400" stroke="#94a3b8" stroke-width="3" />
+                                
+                                <template x-for="(school, index) in filteredSchools" :key="school.id">
+                                    <g :transform="`translate(${150 + index * 130}, ${150 + (index % 2) * 120})`" class="cursor-pointer" @click="selectedSchool = school">
+                                        <circle r="15" :fill="school.status === 'Public' ? '#0A3D62' : '#FFC312'" class="transition-all duration-300 hover:scale-110"></circle>
+                                        <text y="35" text-anchor="middle" fill="#0A3D62" font-size="12" font-weight="600" x-text="school.name.split(' ')[0]"></text>
+                                    </g>
+                                </template>
+                            </svg>
+                        </div>
+                        
+                        <div class="mt-4 flex gap-6 justify-center">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-full bg-primary"></div>
+                                <span class="text-sm text-gray-600">Public School</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 rounded-full bg-secondary"></div>
+                                <span class="text-sm text-gray-600">Private School</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected School Card -->
+                    <div x-show="selectedSchool" x-cloak x-transition class="bg-white rounded-lg p-6 border-2 border-primary shadow-lg mb-8" data-aos="fade-up">
+                        <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-primary mb-2" x-text="selectedSchool?.name"></h3>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="px-3 py-1 bg-primary text-white rounded-full text-sm font-medium" x-text="selectedSchool?.type"></span>
+                                    <span class="px-3 py-1 border border-secondary text-secondary rounded-full text-sm font-medium" x-text="selectedSchool?.status"></span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-gray-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg>
+                                        <span>Principal: <span x-text="selectedSchool?.principal"></span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button @click="selectedSchool = null" class="text-gray-400 hover:text-gray-600 transition-colors">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- School List -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-aos="fade-up">
+                        <template x-for="school in filteredSchools" :key="school.id">
+                            <div
+                                class="bg-white rounded-lg p-4 border border-gray-200 hover:border-primary hover:shadow-lg cursor-pointer transition-all duration-300"
+                                :class="selectedSchool?.id === school.id ? 'border-primary border-2 shadow-lg' : ''"
+                                @click="selectedSchool = school"
+                            >
+                                <h4 class="font-semibold text-primary mb-2" x-text="school.name"></h4>
+                                <div class="flex gap-2">
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs font-medium" x-text="school.type"></span>
+                                    <span class="px-2 py-1 border border-gray-300 text-gray-700 rounded text-xs font-medium" x-text="school.status"></span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
-    <!-- Footer Placeholder -->
-    <footer class="bg-primary text-white py-16">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p>&copy; 2025 Dinas Pendidikan Kabupaten Ponorogo. All rights reserved.</p>
+    <!-- Footer -->
+    <footer class="bg-primary text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- About -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+                            <span class="text-primary font-bold text-xl">DP</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-lg leading-tight">Dinas Pendidikan</div>
+                            <div class="text-sm text-white/80">Kab. Ponorogo</div>
+                        </div>
+                    </div>
+                    <p class="text-white/80 text-sm leading-relaxed">
+                        Empowering smart and character-building education for the future generation of Ponorogo.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" @click.prevent="scrollToTop" class="text-white/80 hover:text-secondary transition-colors duration-300 text-sm">Home</a></li>
+                        <li><a href="#applications" @click.prevent="scrollTo('applications')" class="text-white/80 hover:text-secondary transition-colors duration-300 text-sm">Application Portal</a></li>
+                        <li><a href="#news" @click.prevent="scrollTo('news')" class="text-white/80 hover:text-secondary transition-colors duration-300 text-sm">News & Updates</a></li>
+                        <li><a href="#programs" @click.prevent="scrollTo('programs')" class="text-white/80 hover:text-secondary transition-colors duration-300 text-sm">Programs</a></li>
+                        <li><a href="#school-map" @click.prevent="scrollTo('school-map')" class="text-white/80 hover:text-secondary transition-colors duration-300 text-sm">School Map</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-bold text-lg mb-6">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span class="text-white/80 text-sm">Jl. Soekarno Hatta No. 123, Ponorogo, Jawa Timur 63411</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span class="text-white/80 text-sm">+62 352 481234</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="text-white/80 text-sm">info@disdik.ponorogo.go.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h3 class="font-bold text-lg mb-6">Connect With Us</h3>
+                    <div class="flex gap-3 mb-6">
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-secondary rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-secondary rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z m0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-secondary rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg inline-block">
+                        <svg class="w-24 h-24 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-white/60 text-xs mt-2">WhatsApp Info Channel</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-white/10">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/60">
+                    <p>&copy; 2025 Dinas Pendidikan Kabupaten Ponorogo. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="hover:text-secondary transition-colors duration-300">Privacy Policy</a>
+                        <a href="#" class="hover:text-secondary transition-colors duration-300">Public Information</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </footer>
 
